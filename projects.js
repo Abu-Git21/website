@@ -27,36 +27,27 @@ const projects = {
       { src: "assets/enviromonitor-setup.jpeg", label: "ESP32 and complete hardware setup" }
     ],
 
-about: {
-  heading: "About EnviroMonitor",
-  listHeading: "Key Features",
-  paragraphs: [
-    "EnviroMonitor is an ESP32 based environmental monitoring system designed to collect, process, and display environmental data. An SCD30 sensor measures CO2 concentration, temperature, and humidity, while an LDR measures ambient light levels. Two ultrasonic sensors provide proximity detection and distance measurements.",
+    about: {
+      paragraphs: [
+        "The system uses an SCD30 sensor to  monitor  CO₂ concentration, temperature, and humidity, while an LDR measures ambient light levels. Two ultrasonic sensors provide proximity detection and distance measurements.",
+        "The ESP32 serves as the main controller of EnviroMonitor, processing sensor data and managing the system's components. It was selected over basic microcontrollers such as the Arduino Uno because it offers greater processing power, a dual-core processor, more memory, and built-in Wi-Fi and Bluetooth. These features allow it to handle multiple sensors, update the TFT display, process joystick inputs, and manage alerts while supporting wireless communication. Its built-in connectivity eliminates the need for separate Wi-Fi and Bluetooth modules, reducing hardware complexity and cost. It also supports communication protocols such as I2C, SPI, and UART, making it suitable for connecting the system's various components.",
+        "Sensor data is presented through a 2.8-inch TFT display, with a joystick providing menu navigation and user control.",
+        "The project also incorporates LED indicators and a buzzer to alert users to abnormal environmental conditions or detected proximity events. The ESP32's built-in Wi-Fi and Bluetooth capabilities are designed to support wireless monitoring, configuration, and control. An ESP32-CAM is planned as a separate camera subsystem for capturing images when specific events are detected."      ],
+      features: [
+        "CO2, temperature, and humidity monitoring",
+        "Ambient light detection",
+        "Dual ultrasonic proximity detection",
+        "TFT-based graphical interface",
+        "Joystick-controlled menus",
+        "LED and buzzer alerts",
+        "Wi-Fi-based monitoring dashboard",
+        "Bluetooth-based configuration and control",
+        "ESP32-CAM event capture",
+        "Environmental status and alert processing"
+      ]
+    }
+  },
 
-    "The ESP32 serves as the main controller, coordinating sensor communication, data processing, display updates, and user inputs. The system was developed using C/C++ and multiple hardware communication methods to integrate its peripherals.",
-
-    "I2C communication is used to interface with the SCD30 environmental sensor, while SPI connects the ESP32 to the 2.8 inch TFT display. The LDR connects through an analog input using the ESP32's ADC to measure ambient light levels. GPIO pins handle pushbutton inputs, LED indicators, buzzer control, and ultrasonic sensor signals for distance measurements.",
-
-    "Sensor readings are presented on the TFT display, with physical pushbuttons providing menu navigation and user interaction. LED indicators and a buzzer provide alerts when abnormal environmental conditions or proximity events are detected.",
-
-    "Future Development: Planned improvements include integrating an ESP32 CAM to capture images when specific events are detected and implementing WiFi data transmission to an online database. This would allow environmental readings to be stored, accessed remotely, and analyzed over time."
-  ],
-  features: [
-    "ESP32 microcontroller",
-    "C/C++ embedded programming",
-    "SCD30 CO2, temperature, and humidity monitoring",
-    "LDR ambient light detection",
-    "Dual ultrasonic distance sensors",
-    "I2C sensor communication",
-    "SPI TFT display interface",
-    "ADC analog sensor readings",
-    "GPIO peripheral control",
-    "2.8 inch TFT graphical interface",
-    "Pushbutton menu navigation",
-    "LED and buzzer alerts"
-  ]
-},
-    
   "alarm-clock": {
     title: "Digital Alarm Clock PCBA",
     description: "A working digital alarm clock I built and programmed using an ATmega4809 microcontroller, with a 7-segment display, push-button controls, and alarm functionality.",
