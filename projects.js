@@ -26,27 +26,29 @@ const projects = {
       { src: "assets/enviromonitor-ultrasonic.jpeg", label: "Ultrasonic distance sensors" },
       { src: "assets/enviromonitor-setup.jpeg", label: "ESP32 and complete hardware setup" }
     ],
-
-    about: {
+    
+      about: {
       paragraphs: [
-        "The system uses an SCD30 sensor to  monitor  CO₂ concentration, temperature, and humidity, while an LDR measures ambient light levels. Two ultrasonic sensors provide proximity detection and distance measurements.",
-        "The ESP32 serves as the main controller of EnviroMonitor, processing sensor data and managing the system's components. It was selected over basic microcontrollers such as the Arduino Uno because it offers greater processing power, a dual-core processor, more memory, and built-in Wi-Fi and Bluetooth. These features allow it to handle multiple sensors, update the TFT display, process joystick inputs, and manage alerts while supporting wireless communication. Its built-in connectivity eliminates the need for separate Wi-Fi and Bluetooth modules, reducing hardware complexity and cost. It also supports communication protocols such as I2C, SPI, and UART, making it suitable for connecting the system's various components.",
-        "Sensor data is presented through a 2.8-inch TFT display, with a joystick providing menu navigation and user control.",
-        "The project also incorporates LED indicators and a buzzer to alert users to abnormal environmental conditions or detected proximity events. The ESP32's built-in Wi-Fi and Bluetooth capabilities are designed to support wireless monitoring, configuration, and control. An ESP32-CAM is planned as a separate camera subsystem for capturing images when specific events are detected."      ],
+        "The system uses an SCD30 sensor to monitor CO2 concentration, temperature, and humidity, while an LDR measures ambient light levels. Two ultrasonic sensors provide proximity detection and distance measurements.",
+        "The ESP32 serves as the main controller of EnviroMonitor, processing sensor data and managing the system's components. It was selected for its dual-core processor, memory, and built-in Wi-Fi and Bluetooth capabilities. The system uses I2C communication to interface with the SCD30 sensor, SPI to control the TFT display, and ADC to measure ambient light levels through the LDR. GPIO pins handle pushbutton inputs, LED indicators, buzzer control, and ultrasonic sensor signals.",
+        "Sensor data is presented through a 2.8-inch TFT display, with three physical pushbuttons providing menu navigation and user control. Sensor readings are also sent to the Serial Monitor for testing and debugging.",
+        "The project incorporates LED indicators and a buzzer to alert users to abnormal environmental conditions or detected proximity events. Future development includes integrating an ESP32-CAM to capture images when specific events are detected and using Wi-Fi to transmit sensor readings to an online database for remote monitoring and historical data analysis."
+      ],
       features: [
         "CO2, temperature, and humidity monitoring",
-        "Ambient light detection",
+        "Ambient light detection through ADC",
         "Dual ultrasonic proximity detection",
         "TFT-based graphical interface",
-        "Joystick-controlled menus",
+        "Three pushbutton menu controls",
+        "I2C sensor communication",
+        "SPI display communication",
+        "GPIO peripheral control",
         "LED and buzzer alerts",
-        "Wi-Fi-based monitoring dashboard",
-        "Bluetooth-based configuration and control",
-        "ESP32-CAM event capture",
-        "Environmental status and alert processing"
+        "Serial Monitor debugging",
+        "ESP32-CAM image capture (planned)",
+        "Online database integration (planned)"
       ]
-    }
-  },
+    },
 
   "alarm-clock": {
     title: "Digital Alarm Clock PCBA",
