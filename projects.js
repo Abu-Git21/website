@@ -1,10 +1,10 @@
 // Add or edit project information and image paths here.
-;const projects = {
+const projects = {
   "environmental-monitor": {
     title: "EnviroMonitor",
-    description: "An ESP32-based environmental monitoring and alert system that brings real-time sensing, embedded control, wireless communication, and user interaction together in one platform.",
+    description: "An ESP32-based environmental monitoring system, written in C++, that collects, processes, and displays real-time CO₂, temperature, humidity, light, and proximity data on a 2.8-inch TFT dashboard.",
     github: "https://github.com/Abu-Git21/EnviromentMonitor",
-    mainImage: "FINAL.png",
+    mainImage: "assets/front-cover.png",
     demoVideo: "assets/enviromonitor-demo.mp4",
 
     // Environment photos appear directly below the demo video.
@@ -19,6 +19,8 @@
 
     // Hardware and component photos appear after the environment photos.
     components: [
+      // Stock photo from Wikimedia Commons (public domain, CC0). Replace with your own board photo anytime.
+      { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg/1280px-ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg", label: "ESP32 development board (main controller)" },
       { src: "assets/enviromonitor-circuit.jpeg", label: "Circuit and wiring" },
       { src: "assets/enviromonitor-display.jpeg", label: "TFT display" },
       { src: "assets/enviromonitor-scd30.jpeg", label: "SCD30 CO₂, temperature, and humidity sensor" },
@@ -26,27 +28,27 @@
       { src: "assets/enviromonitor-ultrasonic.jpeg", label: "Ultrasonic distance sensors" },
       { src: "assets/enviromonitor-setup.jpeg", label: "ESP32 and complete hardware setup" }
     ],
-    
-      about: {
+
+    about: {
       paragraphs: [
-        "The system uses an SCD30 sensor to monitor CO2 concentration, temperature, and humidity, while an LDR measures ambient light levels. Two ultrasonic sensors provide proximity detection and distance measurements.",
-        "The ESP32 serves as the main controller of EnviroMonitor, processing sensor data and managing the system's components. It was selected for its dual-core processor, memory, and built-in Wi-Fi and Bluetooth capabilities. The system uses I2C communication to interface with the SCD30 sensor, SPI to control the TFT display, and ADC to measure ambient light levels through the LDR. GPIO pins handle pushbutton inputs, LED indicators, buzzer control, and ultrasonic sensor signals.",
-        "Sensor data is presented through a 2.8-inch TFT display, with three physical pushbuttons providing menu navigation and user control. Sensor readings are also sent to the Serial Monitor for testing and debugging.",
-        "The project incorporates LED indicators and a buzzer to alert users to abnormal environmental conditions or detected proximity events. Future development includes integrating an ESP32-CAM to capture images when specific events are detected and using Wi-Fi to transmit sensor readings to an online database for remote monitoring and historical data analysis."
+        "EnviroMonitor is an ESP32-based environmental monitoring system I developed in C++ to collect, process, and display real-time environmental data. It monitors CO₂ concentration, temperature, humidity, ambient light, and proximity, and shows the readings on a 2.8-inch TFT screen.",
+        "An SCD30 sensor measures CO₂, temperature, and humidity over I²C. An LDR reads ambient light through the ESP32's ADC, and two ultrasonic sensors handle proximity detection over digital GPIO. The ILI9341 TFT display runs over SPI, while GPIO also drives the three pushbuttons, LED indicators, and buzzer alerts. On startup, the system checks that each sensor is initialized and connected.",
+        "The interface has three menu sections: Environment shows CO₂, temperature, humidity, and light readings; Connectivity shows Wi-Fi and sensor connection status; and System Status shows the operational state of each component. Up, Down, and Select buttons handle navigation, and all readings are also printed to the Serial Monitor for debugging.",
+        "I built it in the Arduino IDE using the ESP32 board package and the Adafruit GFX, Adafruit ILI9341, and SparkFun SCD30 libraries. Future plans include an ESP32-CAM that captures images when specific environmental or proximity events occur, sending readings over Wi-Fi to an online database, and a web dashboard for live and historical data."
       ],
       features: [
-        "CO2, temperature, and humidity monitoring",
-        "Ambient light detection through ADC",
+        "Real-time CO₂, temperature, and humidity monitoring",
+        "Ambient light measurement (ADC)",
         "Dual ultrasonic proximity detection",
-        "TFT-based graphical interface",
-        "Three pushbutton menu controls",
-        "I2C sensor communication",
-        "SPI display communication",
-        "GPIO peripheral control",
-        "LED and buzzer alerts",
+        "TFT graphical dashboard (SPI, ILI9341)",
+        "Three-button menu navigation",
+        "LED indicators and buzzer alerts",
+        "Sensor initialization and connectivity checks",
+        "I²C sensor communication",
         "Serial Monitor debugging",
         "ESP32-CAM image capture (planned)",
-        "Online database integration (planned)"
+        "Online database over Wi-Fi (planned)",
+        "Remote web dashboard (planned)"
       ]
     }
   },
@@ -67,31 +69,49 @@
       heading: "About the clock",
       listHeading: "Skills",
       paragraphs: [
-    "I built and programmed a digital alarm clock around an ATmega4809 microcontroller. The finished system uses a 7-segment display to show the time and push buttons to control the clock and alarm settings.",
-
-    "I assembled and soldered the electronic components on the clock's PCB, including the ATmega4809 microcontroller, resistors, capacitors, LEDs, diodes, transistors, push buttons, a buzzer, a 7-segment display, a USB connector, and pin headers. The resistors and capacitors support the circuit's electrical operation, while the LEDs provide visual indicators. The buttons let the user interact with the clock, and the buzzer provides the alarm sound.",
-
-    "I then wrote the embedded code that controls the display, reads button inputs, keeps track of time, and activates the alarm. I tested the hardware and software together to check that the components worked as part of one system.",
-
-    "The circuit schematic shown on this page was provided as part of the course lab materials. I used it as a reference while assembling and testing the clock. I did not design the schematic myself.",
-
-    "This project gave me hands-on experience with PCB assembly, soldering, embedded programming, circuit troubleshooting, and integrating hardware with software."
+        "I built and programmed a digital alarm clock around an ATmega4809 microcontroller. The finished system uses a 7-segment display to show the time and push buttons to control the clock and alarm settings.",
+        "I assembled and soldered the electronic components on the clock's PCB, including the ATmega4809 microcontroller, resistors, capacitors, LEDs, diodes, transistors, push buttons, a buzzer, a 7-segment display, a USB connector, and pin headers. The resistors and capacitors support the circuit's electrical operation, while the LEDs provide visual indicators. The buttons let the user interact with the clock, and the buzzer provides the alarm sound.",
+        "I then wrote the embedded code that controls the display, reads button inputs, keeps track of time, and activates the alarm. I tested the hardware and software together to check that the components worked as part of one system.",
+        "The circuit schematic shown on this page was provided as part of the course lab materials. I used it as a reference while assembling and testing the clock. I did not design the schematic myself.",
+        "This project gave me hands-on experience with PCB assembly, soldering, embedded programming, circuit troubleshooting, and integrating hardware with software."
       ],
       features: [
-    "ATmega4809 microcontroller",
-    "Resistors",
-    "Capacitors",
-    "LEDs",
-    "Diodes",
-    "Transistors",
-    "Push buttons",
-    "Buzzer",
-    "7-segment display",
-    "USB connector",
-    "Pin headers",
-    "Embedded C",
-    "PCB assembly and soldering",
-    "Hardware debugging"
+        "ATmega4809 microcontroller",
+        "Resistors",
+        "Capacitors",
+        "LEDs",
+        "Diodes",
+        "Transistors",
+        "Push buttons",
+        "Buzzer",
+        "7-segment display",
+        "USB connector",
+        "Pin headers",
+        "Embedded C",
+        "PCB assembly and soldering",
+        "Hardware debugging"
+      ]
+    }
+  },
+
+  // Third project: replace the placeholder text and image paths with your own.
+  "new-project": {
+    title: "New Project",
+    description: "A longer description of the project.",
+    github: "https://github.com/Abu-Git21",
+    mainImage: "assets/new-project-main.jpg",
+    environmentPhotos: [],
+    components: [
+      { src: "assets/new-project-1.jpg", label: "Photo caption" }
+    ],
+    about: {
+      paragraphs: [
+        "First paragraph about the project.",
+        "Second paragraph."
+      ],
+      features: [
+        "Feature 1",
+        "Feature 2"
       ]
     }
   }

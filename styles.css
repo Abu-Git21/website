@@ -12,7 +12,7 @@ nav { display: flex; gap: 28px; } nav a { color: #eaf0fb; font-size: 14px; font-
 .about-section { padding: 112px 0 95px; position: relative; overflow: hidden; background: var(--cream); }.about-section::after { content: ""; position: absolute; z-index: 0; top: -130px; right: -85px; width: 410px; height: 410px; border: 58px solid #d7e5ff; border-radius: 50%; }.about-section .content { position: relative; z-index: 1; }
 h1 { max-width: 770px; margin: 0 0 23px; font-size: clamp(45px, 6vw, 78px); line-height: 1.03; letter-spacing: -3.5px; }.about-section p { max-width: 760px; margin: 0; color: var(--muted); font-size: 19px; }.about-section strong { color: var(--blue); }
 .projects-section { padding: 78px 0 100px; background: var(--ink); } h2 { margin: 0 0 35px; color: #fff; font-size: 37px; letter-spacing: -1.5px; }.projects-section h2::before, .contact-section h2::before { content: "01 / "; color: var(--orange); font: 500 11px DM Mono, monospace; letter-spacing: .5px; vertical-align: middle; }
-.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: stretch; }.project-card { min-height: 285px; padding: 30px; border-radius: 10px; background: var(--white); box-shadow: 0 12px 28px #00000020; }.project-card-link { position: relative; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .2s ease, background .2s ease; }.project-card-link::before { content: ""; position: absolute; width: 125px; height: 125px; top: -63px; right: -30px; border-radius: 50%; background: #c9dcff; }.project-card-link:nth-child(2)::before { background: #ffc5ad; }.project-card-link:hover { transform: translateY(-7px); background: #fff; }.project-card h3, .project-card p, .project-card span { position: relative; z-index: 1; }.project-card h3 { max-width: 370px; margin: 0 0 15px; font-size: 27px; letter-spacing: -1px; line-height: 1.22; }.project-card p { max-width: 420px; margin: 0 0 14px; }.skills { color: var(--blue); font: 500 11px DM Mono, monospace; }.project-card-link span { position: absolute; bottom: 27px; color: var(--ink); font-size: 14px; font-weight: 800; }
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }.project-card { min-height: 285px; padding: 30px; border-radius: 10px; background: var(--white); box-shadow: 0 12px 28px #00000020; }.project-card-link { position: relative; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .2s ease, background .2s ease; }.project-card-link::before { content: ""; position: absolute; width: 125px; height: 125px; top: -63px; right: -30px; border-radius: 50%; background: #c9dcff; }.project-card-link:nth-child(2)::before { background: #ffc5ad; }.project-card-link:hover { transform: translateY(-7px); background: #fff; }.project-card h3, .project-card p, .project-card span { position: relative; z-index: 1; }.project-card h3 { max-width: 370px; margin: 0 0 15px; font-size: 27px; letter-spacing: -1px; line-height: 1.22; }.project-card p { max-width: 420px; margin: 0 0 14px; }.skills { color: var(--blue); font: 500 11px DM Mono, monospace; }.project-card-link span { position: absolute; bottom: 27px; color: var(--ink); font-size: 14px; font-weight: 800; }
 .contact-section { padding: 75px 0 85px; background: var(--sand); }.contact-section h2 { color: var(--ink); }.contact-section h2::before { content: "02 / "; }.contact-section p { max-width: 600px; margin: -10px 0 25px; font-size: 18px; }.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }.contact-links a { padding: 11px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }.contact-links a:hover { background: var(--blue); }
 footer { padding: 25px; background: var(--ink); color: #b8c3d4; text-align: center; font: 12px DM Mono, monospace; }
 /* Individual project pages */
@@ -238,4 +238,17 @@ footer { padding: 25px; background: var(--ink); color: #b8c3d4; text-align: cent
   .image-lightbox {
     padding: 14px;
   }
+}
+
+
+/* Third project card */
+.project-card-link:nth-child(3)::before { background: #c8ecd9; }
+.project-card h3 { font-size: 24px; }
+.project-card-link { padding-bottom: 70px; }
+
+@media (max-width: 950px) {
+  .project-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+  .project-grid { grid-template-columns: 1fr; }
 }
