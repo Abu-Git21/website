@@ -1,5 +1,5 @@
 // Add or edit project information and image paths here.
-const projects = {
+;const projects = {
   "environmental-monitor": {
     title: "EnviroMonitor",
     description: "An ESP32-based environmental monitoring and alert system that brings real-time sensing, embedded control, wireless communication, and user interaction together in one platform.",
@@ -48,7 +48,8 @@ const projects = {
         "ESP32-CAM image capture (planned)",
         "Online database integration (planned)"
       ]
-    },
+    }
+  },
 
   "alarm-clock": {
     title: "Digital Alarm Clock PCBA",
